@@ -20,4 +20,4 @@ bmi270 -s -b 4 -R 2 start
 
 # internal baro
 #spl06 -X -a 0x77 start
-bmp581 -I -a 0x46 start
+bmp581 -X -a 0x46 start
