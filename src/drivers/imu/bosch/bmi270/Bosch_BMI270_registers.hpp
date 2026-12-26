@@ -87,7 +87,7 @@ enum class Register : uint8_t {
 
 	// controls interrupt pin behaviour
 	INT1_IO_CTRL       = 0x53,
-
+        INT2_IO_CTRL       = 0x54,
 	INT_MAP_DATA       = 0x58,
 	CONFIG1            = 0x59,
 
@@ -154,6 +154,12 @@ enum INT1_IO_CONF_BIT : uint8_t {
 	int1_out = Bit3,
 
 	int1_lvl = Bit1,
+};
+
+enum INT2_IO_CONF_BIT : uint8_t {
+        int2_in  = Bit4,
+        int2_out = Bit3,
+        int2_lvl = Bit1,
 };
 
 // INT1_INT2_MAP_DATA

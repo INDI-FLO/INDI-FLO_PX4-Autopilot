@@ -109,9 +109,12 @@ BMI270::BMI270(const I2CSPIDriverConfig &config) :
 		_drdy_missed_perf = perf_alloc(PC_COUNT, MODULE_NAME": DRDY missed");
 	}
 
-	ConfigureSampleRate(_px4_gyro.get_max_rate_hz());
-}
 
+        PX4_INFO("BMI270 max rate passed to ConfigureSampleRate: %ld", _px4_gyro.get_max_rate_hz());
+	ConfigureSampleRate(_px4_gyro.get_max_rate_hz());
+        PX4_INFO("BMI270 FIFO interval: %d us, samples: %ld", _fifo_empty_interval_us, (long)_fifo_gyro_samples);
+	PX4_INFO("FIFO empty interval: %d us (%.1f Hz)", _fifo_empty_interval_us, 1e6 / _fifo_empty_interval_us);
+}
 BMI270::~BMI270()
 {
 	perf_free(_bad_register_perf);
@@ -216,6 +219,13 @@ void BMI270::exit_and_cleanup()
 	DataReadyInterruptDisable();
 	I2CSPIDriverBase::exit_and_cleanup();
 }
+
+/*void BMI270::DataReady()
+{
+        _drdy_irq_count++;
+        _drdy_timestamp_sample.store(hrt_absolute_time());
+        ScheduleNow();
+}*/
 
 void BMI270::print_status()
 {
